@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="lv">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FIFA 2026 prognožu turnīrs</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <p class="eyebrow">FIFA 2026 · privātais prognožu turnīrs</p>
+      <h1>Prognozes, punkti un visa tā matemātiskā dramaturģija</h1>
+      <p class="lead">Ievadi īstos rezultātus, grupu vietas un play-off stadijas. Lapa automātiski saskaita punktus un saglabā datus pārlūkā.</p>
+      <div class="toolbar">
+        <button id="saveSnapshot" class="primary">Saglabāt šodienas progresu</button>
+        <button id="exportState">Eksportēt datus</button>
+        <label class="file-btn">Importēt datus<input type="file" id="importState" accept="application/json" hidden></label>
+        <button id="resetState" class="danger">Notīrīt ievades</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel standings-panel">
+      <div class="section-title">
+        <div>
+          <p class="eyebrow">Kopvērtējums</p>
+          <h2>Turnīra tabula</h2>
+        </div>
+        <div class="pill" id="lastSaved">Nav saglabāta progresa</div>
+      </div>
+      <div id="scoreCards" class="score-cards"></div>
+      <div class="table-wrap"><table id="leaderboard" class="leaderboard"></table></div>
+    </section>
+
+    <section class="panel chart-panel">
+      <div class="section-title">
+        <div>
+          <p class="eyebrow">Progress pa dienām</p>
+          <h2>Punktu izmaiņu grafiks</h2>
+        </div>
+        <button id="clearHistory">Notīrīt vēsturi</button>
+      </div>
+      <div id="progressChart" class="chart"></div>
+      <p class="hint">Grafiks mainās pēc pogas “Saglabāt šodienas progresu”. Ja vajag vēsturi pārcelt uz citu datoru, izmanto eksportu/importu. Tik primitīvi, ka pat stabils.</p>
+    </section>
+
+    <nav class="tabs" aria-label="Sadaļas">
+      <button class="tab active" data-tab="matches">Apakšgrupu spēles</button>
+      <button class="tab" data-tab="groups">Grupu vietas</button>
+      <button class="tab" data-tab="playoff">Valstu prognozes</button>
+      <button class="tab" data-tab="initial">Sākotnējās prognozes</button>
+    </nav>
+
+    <section id="matches" class="tab-panel active"></section>
+    <section id="groups" class="tab-panel"></section>
+    <section id="playoff" class="tab-panel"></section>
+    <section id="initial" class="tab-panel"></section>
+  </main>
+
+  <template id="participantDot"><span class="dot"></span></template>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
